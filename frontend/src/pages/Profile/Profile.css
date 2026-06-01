@@ -1,0 +1,74 @@
+.profile-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.profile-nav-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1300;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--accent-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+.profile-nav-toggle.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+}
+
+.menu-icon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.menu-icon span {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: var(--text-primary);
+}
+
+.profile-main {
+  margin-left: 0;
+  flex: 1;
+  padding: 5rem 2rem 2rem;
+  transition: margin-left 0.25s ease;
+}
+
+.profile-main.sidebar-visible {
+  margin-left: 280px;
+}
+
+.profile-main h1 {
+  margin: 0 0 1.5rem;
+}
+
+.profile-main .user-profile {
+  max-width: 860px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .profile-main {
+    margin-left: 0;
+    padding-top: 4rem;
+  }
+
+  .profile-main.sidebar-visible {
+    margin-left: 0;
+  }
+}

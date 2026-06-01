@@ -1,0 +1,71 @@
+.admin-stats {
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stat-number {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  font-weight: bold;
+  margin: 0.9rem 0 0;
+}
+
+.messages-section {
+  background: var(--bg-card);
+  padding: 1.25rem;
+  border-radius: 12px;
+}
+
+.messages-section h3 {
+  margin-bottom: 1rem;
+}
+
+.message-card {
+  background: var(--bg-secondary);
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-primary);
+}
+
+.message-card p {
+  overflow-wrap: anywhere;
+}
+
+.message-time {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .admin-stats {
+    padding: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .messages-section {
+    padding: 1rem;
+  }
+}

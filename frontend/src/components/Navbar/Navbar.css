@@ -1,0 +1,94 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 2.5vw, 2rem);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: enter-fade 0.55s ease-out;
+  backdrop-filter: blur(14px);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  animation: enter-rise 0.6s ease-out;
+}
+
+.navbar-search {
+  flex: 1;
+  max-width: 500px;
+  margin: 0 2rem;
+  animation: enter-rise 0.72s ease-out;
+}
+
+.navbar-search input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1rem;
+  animation: enter-rise 0.82s ease-out;
+}
+
+.navbar-links button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navbar-links button:hover {
+  background: var(--accent-secondary);
+}
+
+.navbar-links button.active {
+  background: var(--accent-primary);
+  font-weight: 600;
+}
+
+.login-btn {
+  background: var(--accent-primary) !important;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .navbar-brand {
+    font-size: 1.3rem;
+  }
+
+  .navbar-search {
+    order: 3;
+    width: 100%;
+    margin: 1rem 0 0 0;
+  }
+
+  .navbar-links {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-links button {
+    flex: 1 1 calc(50% - 0.5rem);
+    text-align: center;
+  }
+}

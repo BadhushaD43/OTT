@@ -1,0 +1,142 @@
+.movie-card {
+  width: clamp(160px, 18vw, 220px);
+  min-width: clamp(160px, 18vw, 220px);
+  max-width: clamp(160px, 18vw, 220px);
+  cursor: pointer;
+  height: clamp(310px, 31vw, 390px);
+  perspective: 1200px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.movie-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.movie-card:hover .movie-card-inner {
+  transform: rotateY(180deg);
+}
+
+.movie-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #1a1a1a;
+  color: #fff;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+.movie-card-front img {
+  width: 100%;
+  height: 78%;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+
+.movie-card-back {
+  transform: rotateY(180deg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, #182339 0%, #0f1625 100%);
+}
+
+.movie-card-info {
+  padding: 12px;
+  color: white;
+}
+
+.movie-card-info h3 {
+  font-size: 0.95rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.movie-card-info p {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #ffd700;
+}
+
+.movie-card-back p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #d7e6ff;
+}
+
+.movie-card-back h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  max-height: 2.5rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.movie-overview {
+  margin-top: 4px;
+  line-height: 1.45;
+  color: #ffffff;
+  max-height: 100px;
+  overflow: hidden;
+  font-size: 0.72rem;
+}
+
+.watchlist-hint {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #9ed2ff;
+}
+
+@media (max-width: 768px) {
+  .movie-card {
+    width: 170px;
+    min-width: 170px;
+    max-width: 170px;
+    height: 320px;
+  }
+
+  .movie-card-back {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-card {
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+    height: 290px;
+  }
+
+  .movie-card-info {
+    padding: 10px;
+  }
+
+  .movie-card-info h3,
+  .movie-card-back h3 {
+    font-size: 0.9rem;
+  }
+
+  .movie-card-info p,
+  .movie-card-back p,
+  .watchlist-hint,
+  .movie-overview {
+    font-size: 0.7rem;
+  }
+}
